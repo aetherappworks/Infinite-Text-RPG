@@ -1,0 +1,17 @@
+{
+  "session": {
+    "created": "Spielsitzung erfolgreich gestartet",
+    "not_found": "Spielsitzung nicht gefunden",
+    "ended": "Spielsitzung beendet"
+  },
+  "action": {
+    "processed": "Aktion erfolgreich verarbeitet",
+    "invalid": "Ungültige Aktion",
+    "error_no_energy": "Nicht genug Energie, um diese Aktion auszuführen",
+    "energy_cost": "Diese Aktion kostet {{cost}} Energie"
+  },
+  "error": {
+    "internal": "Ein Fehler ist bei der Verarbeitung Ihrer Aktion aufgetreten",
+    "validation": "Ungültige Eingabeparameter"
+  }
+}

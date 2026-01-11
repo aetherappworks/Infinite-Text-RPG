@@ -1,0 +1,17 @@
+{
+  "session": {
+    "created": "Game session started successfully",
+    "not_found": "Game session not found",
+    "ended": "Game session has ended"
+  },
+  "action": {
+    "processed": "Action processed successfully",
+    "invalid": "Invalid action",
+    "error_no_energy": "Not enough energy to perform this action",
+    "energy_cost": "This action costs {{cost}} energy"
+  },
+  "error": {
+    "internal": "An error occurred while processing your action",
+    "validation": "Invalid input parameters"
+  }
+}

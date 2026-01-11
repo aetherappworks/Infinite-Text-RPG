@@ -1,0 +1,17 @@
+{
+  "session": {
+    "created": "Sesión de juego iniciada exitosamente",
+    "not_found": "Sesión de juego no encontrada",
+    "ended": "Sesión de juego finalizada"
+  },
+  "action": {
+    "processed": "Acción procesada exitosamente",
+    "invalid": "Acción inválida",
+    "error_no_energy": "Energía insuficiente para realizar esta acción",
+    "energy_cost": "Esta acción cuesta {{cost}} de energía"
+  },
+  "error": {
+    "internal": "Ocurrió un error al procesar su acción",
+    "validation": "Parámetros de entrada inválidos"
+  }
+}

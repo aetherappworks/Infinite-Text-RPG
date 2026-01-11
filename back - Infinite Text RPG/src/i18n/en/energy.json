@@ -1,0 +1,8 @@
+{
+  "energy": {
+    "insufficient": "Insufficient energy",
+    "restored": "Energy restored successfully",
+    "refill_time": "Energy will be fully restored in {{minutes}} minutes",
+    "current": "Current energy: {{current}}/{{max}}"
+  }
+}

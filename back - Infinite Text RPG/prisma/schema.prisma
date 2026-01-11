@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String         @id @default(cuid())
+  email             String         @unique
+  password          String
+  energy            Int            @default(5)
+  lastEnergyRefill  DateTime       @default(now())
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  gameSessions      GameSession[]
+  transactions      Transaction[]
+}
+
+model GameSession {
+  id               String         @id @default(cuid())
+  userId           String
+  user             User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scenario         String         @default("fantasy")
+  currentState     Json           @default("{\"health\":100,\"location\":\"Starting Point\",\"inventory\":[],\"narrativeContext\":\"\"}")
+  narrativeHistory String[]       @default([])
+  actionCount      Int            @default(0)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  actions          GameAction[]
+}
+
+model GameAction {
+  id          String      @id @default(cuid())
+  sessionId   String
+  session     GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  action      String
+  narration   String
+  stateChange Json
+  createdAt   DateTime    @default(now())
+}
+
+model Transaction {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  amount    Int
+  price     Float?
+  createdAt DateTime @default(now())
+}
+
+model AIPrompt {
+  id         String   @id @default(cuid())
+  scenario   String   @unique
+  basePrompt String
+  version    Int      @default(1)
+  updatedAt  DateTime @updatedAt
+}
